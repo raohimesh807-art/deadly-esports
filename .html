@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deadly esports — Free Fire Championship 2026</title>
+<meta name="description" content="The biggest Free Fire community tournament of the year. ₹50,000 prize pool. 64 squads. One champion." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-base: #0d1117;
+    --bg-soft: #151b24;
+    --bg-card: #1a212c;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-soft: rgba(255, 255, 255, 0.04);
+    --text-primary: #f5f5f4;
+    --text-secondary: #a8a29e;
+    --text-muted: #6b7280;
+    --fire-1: #ff3a1d;
+    --fire-2: #ff6b1a;
+    --fire-3: #ffb800;
+    --gold: #ffc857;
+    --ember: #ff5722;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Background texture - subtle grid + gradient */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 58, 29, 0.12), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(255, 184, 0, 0.08), transparent 50%),
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13, 17, 23, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--fire-1), var(--fire-3));
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(255, 58, 29, 0.3);
+  }
+  .logo-mark svg { color: white; }
+  .logo-text { color: var(--text-primary); }
+  .logo-text span { color: var(--fire-2); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+
+  .nav-cta {
+    background: var(--fire-1);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid var(--fire-1);
+  }
+  .nav-cta:hover {
+    background: transparent;
+    color: var(--fire-1);
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+    position: relative;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 58, 29, 0.1);
+    border: 1px solid rgba(255, 58, 29, 0.3);
+    color: var(--fire-2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .hero-tag .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--fire-1);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .hero h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--fire-1), var(--fire-3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+
+  .hero p.lead {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+    max-width: 520px;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--fire-1), var(--fire-2));
+    color: white;
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 24px rgba(255, 58, 29, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(255, 58, 29, 0.5); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-primary);
+    padding: 16px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-ghost:hover { border-color: var(--text-primary); background: rgba(255,255,255,0.04); }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-stat-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  /* Tournament card on the right */
+  .hero-card {
+    background: linear-gradient(180deg, rgba(26, 33, 44, 0.9), rgba(21, 27, 36, 0.9));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255, 58, 29, 0.2), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+  }
+  .hero-card-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--fire-2);
+  }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .cd-cell {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .cd-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .cd-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    margin-top: 4px;
+  }
+
+  .hero-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+  }
+  .info-row .val {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* ---------- SECTION ---------- */
+  section {
+    padding: 100px 0;
+    position: relative;
+  }
+  .section-header {
+    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--fire-2);
+  }
+  .section-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .section-title .accent {
+    background: linear-gradient(135deg, var(--fire-1), var(--fire-3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-desc {
+    color: var(--text-secondary);
+    font-size: 17px;
+    max-width: 640px;
+    margin-top: 8px;
+  }
+
+  /* ---------- ABOUT / FORMAT ---------- */
+  .format-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  @media (max-width: 768px) {
+    .format-grid { grid-template-columns: 1fr; }
+  }
+  .format-text p {
+    color: var(--text-secondary);
+    font-size: 17px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+  }
+  .format-text p strong { color: var(--text-primary); font-weight: 600; }
+
+  .feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .feature-item {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    transition: all 0.2s;
+  }
+  .feature-item:hover {
+    border-color: rgba(255, 58, 29, 0.3);
+    transform: translateX(4px);
+  }
+  .feature-icon {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 58, 29, 0.15), rgba(255, 184, 0, 0.1));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--fire-2);
+  }
+  .feature-text h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .feature-text p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ---------- PRIZE POOL ---------- */
+  #prizes {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 58, 29, 0.08), transparent 50%),
+      var(--bg-base);
+  }
+  .prize-total {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .prize-total-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .prize-total-num {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(64px, 12vw, 140px);
+    font-weight: 800;
+    background: linear-gradient(180deg, var(--fire-3) 0%, var(--fire-1) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .podium {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 16px;
+    align-items: end;
+    max-width: 880px;
+    margin: 0 auto 48px;
+  }
+  @media (max-width: 768px) {
+    .podium { grid-template-columns: 1fr; }
+  }
+  .podium-place {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .podium-place:hover { transform: translateY(-4px); border-color: var(--fire-2); }
+  .podium-place.first {
+    padding-top: 40px;
+    padding-bottom: 40px;
+    border-color: var(--fire-3);
+    background: linear-gradient(180deg, rgba(255, 184, 0, 0.08), var(--bg-card) 60%);
+  }
+  .podium-rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+  .podium-place.first .podium-rank { color: var(--fire-3); }
+  .podium-medal {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .podium-place.first .podium-medal { color: var(--fire-3); font-size: 64px; }
+  .podium-place.second .podium-medal { color: #c0c0c0; }
+  .podium-place.third .podium-medal { color: #cd7f32; }
+  .podium-amt {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .podium-place.first .podium-amt { font-size: 32px; }
+  .podium-prize-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  .prize-other {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 32px;
+  }
+  .prize-other-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .prize-other-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 600px) {
+    .prize-other-grid { grid-template-columns: 1fr; }
+  }
+  .prize-other-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .prize-other-item .place {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .prize-other-item .amt {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ---------- SCHEDULE ---------- */
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 28px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--fire-1), var(--fire-3), transparent);
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 80px;
+    margin-bottom: 32px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot {
+    position: absolute;
+    left: 14px;
+    top: 6px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--bg-base);
+    border: 2px solid var(--fire-1);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .tl-dot::before {
+    content: "";
+    width: 10px; height: 10px;
+    background: var(--fire-1);
+    border-radius: 50%;
+  }
+  .tl-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 28px;
+    transition: all 0.2s;
+  }
+  .tl-card:hover { border-color: rgba(255, 58, 29, 0.4); }
+  .tl-phase {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .tl-name {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .tl-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--fire-2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .tl-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .tl-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .tl-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: rgba(255, 58, 29, 0.08);
+    color: var(--fire-2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 58, 29, 0.2);
+  }
+
+  /* ---------- RULES ---------- */
+  #rules { background: var(--bg-soft); }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 900px) { .rules-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .rules-grid { grid-template-columns: 1fr; } }
+  .rule-card {
+    background: var(--bg-base);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.2s;
+  }
+  .rule-card:hover { border-color: var(--fire-2); transform: translateY(-2px); }
+  .rule-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--fire-2);
+    margin-bottom: 12px;
+  }
+  .rule-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .rule-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  /* ---------- REGISTER ---------- */
+  #register {
+    background:
+      radial-gradient(circle at 80% 50%, rgba(255, 184, 0, 0.06), transparent 50%),
+      var(--bg-base);
+  }
+  .register-box {
+    max-width: 800px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(26, 33, 44, 0.8), rgba(21, 27, 36, 0.8));
+    border: 1px solid rgba(255, 58, 29, 0.2);
+    border-radius: 24px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .register-box::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255, 58, 29, 0.4), transparent 50%);
+    z-index: -1;
+    filter: blur(20px);
+    opacity: 0.4;
+  }
+  .register-box h3 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .register-box p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-bottom: 32px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .register-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+  @media (max-width: 700px) {
+    .register-steps { grid-template-columns: 1fr; }
+    .register-box { padding: 32px 24px; }
+  }
+  .reg-step {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .reg-step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--fire-2);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+  .reg-step h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .reg-step p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .faq-item.open { border-color: rgba(255, 58, 29, 0.4); }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+    user-select: none;
+  }
+  .faq-q .ic {
+    flex-shrink: 0;
+    color: var(--fire-2);
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-q .ic { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .faq-item.open .faq-a { max-height: 200px; }
+  .faq-a-inner {
+    padding: 0 24px 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 60px 0 32px;
+    background: var(--bg-base);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 768px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  .footer-brand p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 16px;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  .footer-col h6 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--fire-2); }
+
+  .social-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .social-btn {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--fire-2); color: var(--fire-2); transform: translateY(-2px); }
+
+  .footer-bottom {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag, .hero h1, .hero p.lead, .hero-cta-group, .hero-stats {
+    animation: fadeUp 0.8s ease-out backwards;
+  }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero p.lead { animation-delay: 0.3s; }
+  .hero-cta-group { animation-delay: 0.4s; }
+  .hero-stats { animation-delay: 0.5s; }
+  .hero-card { animation: fadeUp 0.8s ease-out 0.4s backwards; }
+
+  /* Mobile tweaks */
+  @media (max-width: 600px) {
+    section { padding: 70px 0; }
+    .hero { padding: 100px 0 60px; }
+    .countdown { gap: 6px; }
+    .cd-num { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+        </svg>
+      </div>
+      <div class="logo-text">Deadly <span>ESPORTS</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#format">Format</a></li>
+      <li><a href="#prizes">Prizes</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#rules">Rules</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#register" class="nav-cta">Register Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">
+          <span class="dot"></span>
+          Registrations Open · Season 01
+        </div>
+        <h1>
+          Deadly
+          <span class="accent">ESPORTS</span>
+        </h1>
+        <p class="lead">
+          India's fiercest Free Fire community tournament. 64 squads. 6 grueling matches.
+          One Booyah. One champion walks away with ₹8,000.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#register" class="btn-primary">
+            Register Your Squad
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">64</div>
+            <div class="hero-stat-label">Squads</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">256</div>
+            <div class="hero-stat-label">Players</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">6</div>
+            <div class="hero-stat-label">Matches</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">₹8K</div>
+            <div class="hero-stat-label">Prize Pool</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tournament card -->
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-title">// Finals Countdown</div>
+          <div class="hero-card-live">
+            <span class="dot"></span> Live
+          </div>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="cd-cell"><div class="cd-num" id="d-days">00</div><div class="cd-label">Days</div></div>
+          <div class="cd-cell"><div class="cd-num" id="d-hours">00</div><div class="cd-label">Hours</div></div>
+          <div class="cd-cell"><div class="cd-num" id="d-mins">00</div><div class="cd-label">Mins</div></div>
+          <div class="cd-cell"><div class="cd-num" id="d-secs">00</div><div class="cd-label">Secs</div></div>
+        </div>
+        <div class="hero-card-info">
+          <div class="info-row"><span>Game</span><span class="val">Free Fire MAX</span></div>
+          <div class="info-row"><span>Mode</span><span class="val">Squad · Battle Royale</span></div>
+          <div class="info-row"><span>Format</span><span class="val">Point-based, 6 matches</span></div>
+          <div class="info-row"><span>Platform</span><span class="val">Mobile (India)</span></div>
+          <div class="info-row"><span>Region</span><span class="val">All India Server</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT -->
+<section id="format">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">// 01 · Tournament Format</div>
+      <h2 class="section-title">Built for <span class="accent">chaos.</span><br>Designed for legends.</h2>
+      <p class="section-desc">Six matches across two intense days. Survival earns points. Kills earn respect. Every drop matters — from Bermuda to Purgatory.</p>
+    </div>
+    <div class="format-grid">
+      <div class="format-text">
+        <p>Welcome to <strong>Deadly esports Season 01</strong> — a community-led Free Fire championship built for the love of competitive battle royale. This isn't a pay-to-enter cash grab. It's a grind tournament designed to crown the most consistent, most aggressive, most clutch squad in the scene.</p>
+        <p>Each match awards placement points plus kill points. The squad with the <strong>highest cumulative score</strong> across all six matches wins. No second chances. No excuses.</p>
+        <p>Custom rooms, live streaming, professional referees, anti-cheat monitoring, and a shoutout from our casting team for every chicken dinner.</p>
+      </div>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="feature-text">
+            <h4>4-player Squad Format</h4>
+            <p>Bring your trio + IGL. Substitutions allowed until roster lock.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="feature-text">
+            <h4>Point-based Scoring</h4>
+            <p>Booyah: 12 pts · Per Kill: 1 pt · Placement: 1-10 scaled</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="feature-text">
+            <h4>Live Casters & Refs</h4>
+            <p>Every match streamed live on YouTube with Hindi commentary.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="feature-text">
+            <h4>Fair Play Locked</h4>
+            <p>Custom room IDs, screen recording mandatory, ban on emulators.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIZE POOL -->
+<section id="prizes">
+  <div class="container">
+    <div class="section-header" style="text-align:center; align-items:center;">
+      <div class="section-eyebrow">// 02 · Prize Pool</div>
+      <h2 class="section-title">Glory has a <span class="accent">price tag.</span></h2>
+    </div>
+    <div class="prize-total">
+      <div class="prize-total-label">Total Prize Pool</div>
+      <div class="prize-total-num">₹8,000</div>
+    </div>
+    <div class="podium">
+      <div class="podium-place second">
+        <div class="podium-rank">2nd Place</div>
+        <div class="podium-medal">🥈</div>
+        <div class="podium-amt">₹2,500</div>
+        <div class="podium-prize-label">Runner Up</div>
+      </div>
+      <div class="podium-place first">
+        <div class="podium-rank">1st Place · Champion</div>
+        <div class="podium-medal">🏆</div>
+        <div class="podium-amt">₹4,000</div>
+        <div class="podium-prize-label">Grand Champion</div>
+      </div>
+      <div class="podium-place third">
+        <div class="podium-rank">3rd Place</div>
+        <div class="podium-medal">🥉</div>
+        <div class="podium-amt">₹1,500</div>
+        <div class="podium-prize-label">Third</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">// 03 · Tournament Schedule</div>
+      <h2 class="section-title">The road to <span class="accent">the crown.</span></h2>
+      <p class="section-desc">Three weeks of qualifying. Two days of war. One final boss fight.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-phase">
+            <div class="tl-name">Registrations Open</div>
+            <div class="tl-date">Jun 28 — Jul 12</div>
+          </div>
+          <div class="tl-desc">Squads submit their roster, payment confirmation, and in-game IDs. Slot reservation is first-come, first-served.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">64 Squads</span>
+            <span class="tl-tag">₹200 / squad</span>
+            <span class="tl-tag">Open Entry</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-phase">
+            <div class="tl-name">In-Game Qualifiers</div>
+            <div class="tl-date">Jul 15 — Jul 17</div>
+          </div>
+          <div class="tl-desc">Custom room scrims to seed the bracket. Top 32 squads based on average placement + kills advance.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">3 Matches</span>
+            <span class="tl-tag">Top 32 Advance</span>
+            <span class="tl-tag">Custom Room</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-phase">
+            <div class="tl-name">Quarter Finals</div>
+            <div class="tl-date">Jul 22</div>
+          </div>
+          <div class="tl-desc">Two groups of 16. Three matches per group. Top 8 from each group move forward.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Day 1</span>
+            <span class="tl-tag">2 Groups</span>
+            <span class="tl-tag">16 Squads Advance</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-phase">
+            <div class="tl-name">Semi Finals</div>
+            <div class="tl-date">Jul 23</div>
+          </div>
+          <div class="tl-desc">The final 16. Three high-stakes matches. Top 8 squads lock their slot in the Grand Finals.</div>
+          <div class="tl-tags">
+            <span class="tl-tag">Day 2</span>
+            <span class="tl-tag">3 Matches</span>
+            <span class="tl-tag">Top 8 Advance</span>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color: var(--fire-3);"></div>
+        <div class="tl-card" style="border-color: rgba(255, 184, 0, 0.3); background: linear-gradient(180deg, rgba(255, 184, 0, 0.05), var(--bg-card) 80%);">
+          <div class="tl-phase">
+            <div class="tl-name" style="color: var(--fire-3);">Grand Finals 🏆</div>
+            <div class="tl-date" style="color: var(--fire-3);">Jul 29</div>
+          </div>
+          <div class="tl-desc">Six matches. Three maps. One winner-takes-all showdown. Live on YouTube with full caster team. This is where legends are made.</div>
+          <div class="tl-tags">
+            <span class="tl-tag" style="background: rgba(255, 184, 0, 0.1); color: var(--fire-3); border-color: rgba(255, 184, 0, 0.3);">6 Matches</span>
+            <span class="tl-tag" style="background: rgba(255, 184, 0, 0.1); color: var(--fire-3); border-color: rgba(255, 184, 0, 0.3);">8 Final Squads</span>
+            <span class="tl-tag" style="background: rgba(255, 184, 0, 0.1); color: var(--fire-3); border-color: rgba(255, 184, 0, 0.3);">Live Streamed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow">// 04 · Rules of Engagement</div>
+      <h2 class="section-title">Read this or <span class="accent">get disqualified.</span></h2>
+      <p class="section-desc">No drama. No cheats. No toxicity. Play clean or don't play.</p>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-num">Rule 01</div>
+        <div class="rule-title">No Emulators</div>
+        <div class="rule-desc">Mobile-only players. Emulators, tablets, and PC mirroring result in instant disqualification without refund.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 02</div>
+        <div class="rule-title">No Hacks / Exploits</div>
+        <div class="rule-desc">Any third-party tools, game mods, or exploits (including wallhacks and aimbots) will result in a permanent ban from all future Deadly esports events.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 03</div>
+        <div class="rule-title">No Teaming</div>
+        <div class="rule-desc">Squad-vs-squad only. No alliances with opposing squads. No stream sniping. No ghosting via Discord calls with non-playing spectators.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 04</div>
+        <div class="rule-title">Screen Recording</div>
+        <div class="rule-desc">All players must record their screen during every match. Recordings may be requested for review within 24 hours of a dispute.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 05</div>
+        <div class="rule-title">Roster Lock</div>
+        <div class="rule-desc">Roster changes are allowed up to 24 hours before qualifiers. After lock, only emergency subs with admin approval.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 06</div>
+        <div class="rule-title">Sportsmanship</div>
+        <div class="rule-desc">Toxicity, harassment, or unsportsmanlike conduct will be reviewed. One warning, then removal. Refunds at admin discretion.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 07</div>
+        <div class="rule-title">Match Time</div>
+        <div class="rule-desc">Be in the custom room 15 minutes before match start. Late squads forfeit that match — no exceptions.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 08</div>
+        <div class="rule-title">Admin Decision</div>
+        <div class="rule-desc">Admin decisions are final in all disputes. Appeals accepted via email within 48 hours of incident.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">Rule 09</div>
+        <div class="rule-title">Device Check</div>
+        <div class="rule-desc">Random device checks before/during matches. Failure to comply or refusal = immediate disqualification.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register">
+  <div class="container">
+    <div class="section-header" style="text-align:center; align-items:center;">
+      <div class="section-eyebrow">// 05 · How to Register</div>
+      <h2 class="section-title">Lock your <span class="accent">slot.</span></h2>
+    </div>
+    <div class="register-box">
+      <h3>₹200 per squad · 64 slots total</h3>
+      <p>Registration is open until July 12 or until all 64 slots fill up. Payment via UPI only. Slot confirmed once payment is received.</p>
+      <div class="register-steps">
+        <div class="reg-step">
+          <div class="reg-step-num">Step 01</div>
+          <h5>Fill the Form</h5>
+          <p>Squad name, captain's name, four in-game Free Fire IDs, and one contact number.</p>
+        </div>
+        <div class="reg-step">
+          <div class="reg-step-num">Step 02</div>
+          <h5>Pay ₹200</h5>
+          <p>UPI payment to the ID shared on the registration form. Screenshot the transaction.</p>
+        </div>
+        <div class="reg-step">
+          <div class="reg-step-num">Step 03</div>
+          <h5>Join WhatsApp Group</h5>
+          <p>You'll be added to the official squad group within 12 hours of confirmed payment.</p>
+        </div>
+      </div>
+      <a href="https://forms.gle/Wa8JcQuTTA3hqj9E7" target="_blank" class="btn-primary">
+        Register Your Squad Now
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header" style="text-align:center; align-items:center;">
+      <div class="section-eyebrow">// 06 · Frequently Asked</div>
+      <h2 class="section-title">Quick <span class="accent">answers.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>Can we change squad members after registering?</span>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, until 24 hours before qualifiers start. After that, only emergency subs with admin approval. Send the change request on the squad WhatsApp group.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>What if our squad can't make it on match day?</span>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Refunds are only available if the request is made at least 48 hours before qualifiers. No-shows on match day forfeit their entry fee and slot.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>Is this an official Garena event?</span>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">No. Deadly esports is an independent community tournament. We're not affiliated with Garena or any official Free Fire esports league, but we follow competitive integrity standards.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>Where will the matches be streamed?</span>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">All semi-finals and finals will be live on our YouTube channel. Link will be shared on the squad WhatsApp group and posted on our socials.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span>What happens if there's a server issue during a match?</span>
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">If a match is disrupted by server issues affecting more than one squad, the match will be restarted. Decisions are made by admin team in real-time.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+            </svg>
+          </div>
+          <div class="logo-text">Deadly <span>ESPORTS</span></div>
+        </div>
+        <h4>India's most intense community-run Free Fire tournament. Built by players, for players.</h4>
+      </div>
+      <div class="footer-col">
+        <h6>Tournament</h6>
+        <ul>
+          <li><a href="#format">Format</a></li>
+          <li><a href="#prizes">Prize Pool</a></li>
+          <li><a href="#schedule">Schedule</a></li>
+          <li><a href="#rules">Rules</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Join</h6>
+        <ul>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://chat.whatsapp.com/C9He6dPr9HCEzsKsrNusF1">WhatsApp Group</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Contact</h6>
+        <ul>
+          <li><a href="mailto:deadlyesports898@gmail.com">deadlyesports898@gmail.com</a></li>
+          <li><a href="#">Sponsor Inquiry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Deadly esports. All rights reserved.</div>
+      <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">// Made with 🔥 in India</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- COUNTDOWN ----------
+  // Set finals to Jul 29, 2026 18:00 IST
+  const finalsDate = new Date('2026-07-29T18:00:00+05:30').getTime();
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function tick() {
+    const now = Date.now();
+    let diff = finalsDate - now;
+    if (diff < 0) diff = 0;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('d-days').textContent = pad(days);
+    document.getElementById('d-hours').textContent = pad(hours);
+    document.getElementById('d-mins').textContent = pad(mins);
+    document.getElementById('d-secs').textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ---------- FAQ TOGGLE ----------
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // ---------- SMOOTH SCROLL OFFSET ----------
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
